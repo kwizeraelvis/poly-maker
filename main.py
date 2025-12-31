@@ -9,6 +9,7 @@ from poly_data.data_utils import update_markets, update_positions, update_orders
 from poly_data.websocket_handlers import connect_market_websocket, connect_user_websocket
 import poly_data.global_state as global_state
 from poly_data.data_processing import remove_from_performing
+from expiration_strategy import run_expiration_strategy
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -79,6 +80,7 @@ def update_periodically():
 async def main():
     """
     Main application entry point. Initializes client, data, and manages websocket connections.
+    Now runs the expiration-based trading strategy instead of market making.
     """
     # Initialize client
     global_state.client = PolymarketClient()
@@ -95,7 +97,11 @@ async def main():
     update_thread = threading.Thread(target=update_periodically, daemon=True)
     update_thread.start()
     
-    # Main loop - maintain websocket connections
+    # Start the expiration strategy in a separate thread
+    expiration_thread = threading.Thread(target=run_expiration_strategy, daemon=True)
+    expiration_thread.start()
+    
+    # Main loop - maintain websocket connections (still needed for real-time data)
     while True:
         try:
             # Connect to market and user websockets simultaneously

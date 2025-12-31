@@ -1,16 +1,23 @@
-# Poly-Maker
+# Poly-Maker - Expiration Strategy
 
-A market making bot for Polymarket prediction markets. This bot automates the process of providing liquidity to markets on Polymarket by maintaining orders on both sides of the book with configurable parameters. A summary of my experience running this bot is available [here](https://x.com/defiance_cr/status/1906774862254800934)
+A market making bot for Polymarket prediction markets. This bot implements the "split and merge" strategy for short-term Bitcoin markets, focusing on splitting USDC equally into YES and NO positions, then merging positions when market clarity emerges near expiration for consistent profits. A summary of my experience running this bot is available [here](https://x.com/defiance_cr/status/1906774862254800934)
 
 ## Overview
 
-Poly-Maker is a comprehensive solution for automated market making on Polymarket. It includes:
+Poly-Maker now implements the "split and merge" strategy for short-term Bitcoin markets. Instead of traditional market making, it focuses on:
+
+- Splitting USDC equally into YES and NO positions to create neutral exposure
+- Monitoring markets that are about to expire (within 15 minutes)
+- Merging positions when market clarity emerges near expiration for consistent profits
+- Collecting winnings from expired markets
+
+The bot includes:
 
 - Real-time order book monitoring via WebSockets
 - Position management with risk controls
 - Customizable trade parameters fetched from Google Sheets
 - Automated position merging functionality
-- Sophisticated spread and price management
+- Sophisticated expiration-based strategy logic
 
 ## Structure
 
@@ -59,8 +66,8 @@ uv sync --extra dev
 ### Quick Start
 
 ```bash
-# Run the market maker (recommended)
-uv run python main.py
+# Run the expiration strategy bot (recommended)
+uv run python run_expiration_strategy.py
 
 # Update market data
 uv run python update_markets.py
